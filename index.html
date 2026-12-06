@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Віталюні 17 🌙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070b1f; --night:#1a1740; --dusk:#2d1b4e;
+  --moon:#f3e9c6; --rose:#f2a7b8; --text:#ece8f5; --soft:#b9b3d6; --bob:#f6d84c;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Cormorant Garamond",Georgia,serif; font-size:21px; line-height:1.6;
+  color:var(--text); background:linear-gradient(180deg,var(--ink) 0%,var(--night) 45%,var(--dusk) 100%);
+  background-attachment:fixed; overflow-x:hidden;
+}
+.hand{font-family:"Caveat","Segoe Script",cursive;font-weight:500}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+#stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.08}}
+main{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:0 24px}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:24px;background:var(--ink);transition:opacity 1.4s ease}
+#intro.gone{opacity:0;pointer-events:none}
+#intro p{font-size:1.5rem;font-style:italic;color:var(--soft)}
+.moon{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,var(--moon) 55%,#d8c98f);box-shadow:0 0 40px 10px rgba(243,233,198,.35),0 0 120px 40px rgba(243,233,198,.12)}
+#open{font:inherit;font-size:1.3rem;color:var(--ink);background:var(--moon);border:0;border-radius:99px;padding:12px 34px;cursor:pointer;box-shadow:0 0 24px rgba(243,233,198,.4)}
+#open:focus-visible,#mute:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.hero .moon{width:160px;height:160px;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+h1{font-size:clamp(2.4rem,9vw,3.4rem);font-weight:600;line-height:1.1}
+.hero .sub{font-style:italic;font-size:1.5rem;color:var(--moon)}
+.hero .days{color:var(--soft);font-size:1.05rem}
+.scroll{margin-top:20px;color:var(--soft);font-size:1rem;animation:float 3s ease-in-out infinite}
+
+/* moments */
+.moment{padding:56px 0;text-align:center}
+.moment img,.ph{width:min(78vw,340px);aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;margin:0 auto 22px;
+  box-shadow:0 0 0 6px rgba(243,233,198,.12),0 0 50px 8px rgba(243,233,198,.22)}
+.ph{display:none;place-items:center;background:var(--night);color:var(--soft);font-size:1rem}
+.moment.nophoto .ph{display:grid}.moment.nophoto img{display:none}
+.moment:nth-of-type(even) img,.moment:nth-of-type(even) .ph{border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.when{font-size:1.9rem;color:var(--rose);line-height:1.1;margin-bottom:6px}
+.moment p{max-width:30ch;margin:0 auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* bob */
+.bob{margin:40px 0;padding:34px 26px;text-align:center;border:1px solid rgba(246,216,76,.35);border-radius:28px;background:rgba(246,216,76,.06)}
+.bob h2{font-size:2rem;color:var(--bob);margin-bottom:8px}
+.bob .ph{display:none}
+
+/* final */
+.final{padding:80px 0 130px;text-align:center}
+.final h2{font-size:2.3rem;font-weight:600;margin-bottom:22px}
+.final p{margin-bottom:16px}
+.sign{font-size:2.2rem;color:var(--rose);margin-top:26px;line-height:1.1}
+
+#mute{position:fixed;right:16px;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;border:1px solid rgba(243,233,198,.4);background:rgba(7,11,31,.7);color:var(--moon);font-size:1.3rem;cursor:pointer;backdrop-filter:blur(6px)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="stars" aria-hidden="true"></div>
+
+<div id="intro">
+  <div class="moon"></div>
+  <p>Вітасику, це для тебе</p>
+  <button id="open">Відкрити</button>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="moon"></div>
+    <h1>З днем народження, Віталюня!</h1>
+    <div class="sub">Тобі сьогодні 17</div>
+    <div class="days" id="days"></div>
+    <div class="scroll">гортай вниз ↓</div>
+  </section>
+
+  <div id="moments"></div>
+
+  <section class="bob reveal">
+    <h2>24.05.26</h2>
+    <p>День, який змінив моє життя</p>
+  </section>
+
+  <section class="final reveal">
+    <h2>Happy birthday, my love</h2>
+    <p>Дякую, що ти в мене є, манюня. З тобою навіть звичайні дні схожі на маленьке свято.</p>
+    <p>Ніколи не сумнівайся в собі, ти в мене найкращий, в тебе все вийде. Все, що ти задумав, в тебе збудеться, тому що ти умнічка.</p>
+    <p>Хай цей рік буде добрим до тебе, а я буду поруч у всьому: і в смішному, і в складному. </p>
+    <p>Я тебе лублу❤️</p>
+    <div class="sign hand">твоя Юсічка</div>
+  </section>
+</main>
+
+<button id="mute" aria-label="Музика: пауза або відтворення">♪</button>
+<audio id="song" loop preload="auto"></audio>
+
+<script>
+/* ===== ТУТ МОЖНА ЗМІНЮВАТИ ВСЕ ПІД СЕБЕ ===== */
+const SONG   = "song.mp3";   // файл пісні лежить поруч з index.html
+const START  = new Date(2026, 4, 24);             // 24.05.2026 — початок стосунків (місяць: 0 = січень)
+const MOMENTS = [                                  // фото: photos/1.jpg ... photos/7.jpg
+  { when: "24 травня 2026",  text: "З цього дня все стало світлішим" },
+  { when: "Наші перші дні",  text: "Тоді я ще не знала, що ти станеш моїм улюбленим місцем" },
+  { when: "Просто ми",       text: "Наша улюблена лавочка, де навіть у мороз - нам тепло." },
+  { when: "Наші прогулянки", text: "З тобою навіть дорога додому - найкраща прогулянка" },
+  { when: "Два місяці",      text: "Ти подарував мені Боба, який тепер кожен день нагадує про тебе" },
+  { when: "Ти і я",          text: "Путю путюююю" },
+  { when: "Далі буде",       text: "Попереду ще дуже багато наших фото." }
+];
+/* ========================================== */
+
+// зірки
+const stars = document.getElementById("stars");
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement("i");
+  s.style.left = Math.random() * 100 + "%";
+  s.style.top = Math.random() * 100 + "%";
+  s.style.animationDelay = (Math.random() * 4) + "s";
+  const size = Math.random() < .2 ? 3 : 2;
+  s.style.width = s.style.height = size + "px";
+  stars.appendChild(s);
+}
+
+// лічильник днів
+const days = Math.floor((Date.now() - START) / 86400000);
+document.getElementById("days").textContent = days > 0 ? "Ми разом уже " + days + " " + dayWord(days) : "";
+function dayWord(n){
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return "день";
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "дні";
+  return "днів";
+}
+
+// фото-моменти
+const box = document.getElementById("moments");
+MOMENTS.forEach((m, i) => {
+  const el = document.createElement("section");
+  el.className = "moment reveal";
+  el.innerHTML = '<img src="photos/' + (i + 1) + '.jpg" alt="' + m.when + '">' +
+    '<div class="ph">photos/' + (i + 1) + '.jpg</div>' +
+    '<div class="when hand">' + m.when + '</div><p>' + m.text + '</p>';
+  el.querySelector("img").addEventListener("error", () => el.classList.add("nophoto"));
+  box.appendChild(el);
+});
+
+// поява при прокрутці
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// музика
+const audio = document.getElementById("song");
+audio.src = SONG;
+audio.addEventListener("error", () => alert("Не знаходжу файл: " + SONG));
+const mute = document.getElementById("mute");
+document.getElementById("open").addEventListener("click", () => {
+  audio.volume = .8;
+  audio.play().catch(() => {});
+  document.getElementById("intro").classList.add("gone");
+});
+mute.addEventListener("click", () => {
+  if (audio.paused) { audio.play(); mute.style.opacity = 1; } else { audio.pause(); mute.style.opacity = .5; }
+});
+</script>
+</body>
+</html>
